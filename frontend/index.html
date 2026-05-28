@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Discovery for Earth Science</title>
+    
+    <!-- Meta SEO -->
+    <meta name="description" content="AI-powered Data Discovery platform recommending NASA datasets based on natural language queries.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Background Animated Elements -->
+    <div class="bg-glow bg-glow-blue"></div>
+    <div class="bg-glow bg-glow-purple"></div>
+
+    <!-- Navigation -->
+    <div class="nav-wrapper">
+        <nav class="navbar floating-nav">
+            <div class="nav-brand" onclick="navigateTo('home')">
+                <img src="earth.png" alt="Logo" class="nav-logo" style="width:24px; height:24px; object-fit:contain; border-radius:50%;">
+                <span>Data Discovery</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-target="home">Home</button>
+                <button class="nav-btn" data-target="explore">Explore</button>
+                <button class="nav-btn" data-target="disasters">Past Events</button>
+                <button class="nav-btn" data-target="about">About</button>
+            </div>
+        </nav>
+    </div>
+
+    <main id="app-container">
+        <!-- 1. HOME PAGE (MATCHING REFERENCE IMAGE) -->
+        <section id="page-home" class="page active" style="padding: 0;">
+            <!-- Tech Blueprint Background Overlay -->
+            <div class="hero-bg-blueprint"></div>
+
+            <div class="container hero-split">
+                <div class="hero-text-content">
+                    <h1 class="hero-title-main">Discover the Earth through <span class="cyber-accent">AI<br>Logic</span></h1>
+                    <p class="hero-desc-main">Instantly analyze global events and discover relevant NASA datasets powered by intelligent natural language processing.</p>
+                    <button class="btn-cyan" onclick="navigateTo('explore')">Explore Data <i data-lucide="arrow-right" style="width: 18px; margin-left: 6px;"></i></button>
+                </div>
+                
+                <div class="hero-image-content">
+                    <div class="orbital-sphere">
+                        <img src="earth.png" alt="Realistic Night Earth">
+                        <div class="orbits">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                                <ellipse cx="100" cy="100" rx="90" ry="50" fill="none" stroke="#06b6d4" stroke-width="0.8" transform="rotate(-30 100 100)" />
+                                <ellipse cx="100" cy="100" rx="95" ry="40" fill="none" stroke="#8b5cf6" stroke-width="0.8" transform="rotate(30 100 100)" />
+                                <ellipse cx="100" cy="100" rx="85" ry="70" fill="none" stroke="#06b6d4" stroke-width="0.5" transform="rotate(60 100 100)" stroke-dasharray="2" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. EXPLORE PAGE -->
+        <section id="page-explore" class="page">
+            <div class="container pb-4">
+                <button class="btn-secondary back-btn" onclick="navigateTo('home')">
+                    <i data-lucide="arrow-left"></i> Back to Home
+                </button>
+            </div>
+
+            <!-- 1. Search Section (Top Center) -->
+            <div class="container query-container">
+                <div class="query-box-premium glass-panel">
+                    <input type="text" id="explore-query" placeholder="Search Earth events (e.g., Flood in Kerala, Wildfire in Amazon)">
+                    <button class="btn-analyze-premium" onclick="analyzeEvent()">
+                        Analyze Event 🚀
+                    </button>
+                </div>
+            </div>
+
+            <!-- Persona Hub (Agents) -->
+            <div id="persona-hub" class="container hidden animate-fade-in">
+                <div class="agent-convo-hub" id="agent-convo-hub">
+                    <!-- Agent bubbles will be injected here -->
+                </div>
+            </div>
+
+            <!-- 4. Dataset Recommendation Section -->
+            <div class="container mt-4">
+                <div class="dataset-grid-premium" id="dataset-grid-premium">
+                    <!-- Premium cards injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- --- PAST DISASTERS PAGE --- -->
+        <section id="page-disasters" class="page">
+            <div class="container" style="margin-bottom: 30px;">
+                <button class="btn-secondary" onclick="navigateTo('home')" style="border-radius: 99px; padding: 8px 16px; font-size: 0.85rem;">
+                    <i data-lucide="arrow-left" style="width:14px;"></i> Back to Home
+                </button>
+            </div>
+            <div class="container" style="text-align: center; margin-bottom: 50px;">
+                <h1 class="hero-title-main animate-fade-in">Global <span class="text-gradient">Past Disasters</span></h1>
+                <p class="hero-desc-main animate-fade-in" style="margin: 0 auto 30px;">
+                    Comprehensive analysis of major environmental catastrophes from 2000 to Present.
+                </p>
+            </div>
+
+            <div class="container">
+                <div id="disaster-grid" class="disaster-grid">
+                    <!-- Dynamic Disaster Cards will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- --- DATASET DETAIL PAGE --- -->
+        <section id="page-dataset" class="page">
+            <div class="container" style="margin-bottom: 20px;">
+                <button class="btn-secondary" onclick="navigateTo('explore')" style="border-radius: 99px; padding: 8px 16px; font-size: 0.85rem;">
+                    <i data-lucide="arrow-left" style="width:14px;"></i> Back to Discovery
+                </button>
+            </div>
+            <div class="container">
+                <div class="dataset-header-detailed glass-panel mt-4">
+                    <h2 id="detailed-ds-title">Dataset Name</h2>
+                    <div class="meta-row">
+                        <span class="badge-source" id="detailed-ds-source">NASA Earthdata</span>
+                        <div class="detailed-tags" id="detailed-ds-tags"></div>
+                    </div>
+                </div>
+
+                <div class="detailed-layout mt-4">
+                    <div class="detailed-main">
+                        <div class="glass-panel main-vis">
+                            <h3>Temporal Trend Analysis</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="detailedChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="glass-panel mt-4 main-desc">
+                            <h3>Full Description</h3>
+                            <p id="detailed-ds-desc">Description goes here...</p>
+                        </div>
+                    </div>
+                    <div class="detailed-sidebar">
+                        <div class="glass-panel map-vis">
+                            <h3>Spatial Coverage</h3>
+                            <div id="detailedMap" class="map-box-sm"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Modal -->
+        <div id="preview-modal" class="modal-overlay hidden">
+            <div class="modal-content glass-panel">
+                <button class="modal-close" onclick="closePreview()">&times;</button>
+                <div class="modal-header">
+                    <h2 id="modal-title">Dataset Preview</h2>
+                    <span class="badge-source" id="modal-source">NASA</span>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-chart">
+                        <canvas id="previewChart"></canvas>
+                    </div>
+                    <div class="modal-info">
+                        <h3>Quick Insights</h3>
+                        <p id="modal-insight">Neural analysis of precipitation patterns shows significant anomalies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- 4. DASHBOARD PAGE -->
+        <section id="page-dashboard" class="page">
+            <div class="container pb-4">
+                <button class="btn-secondary back-btn" onclick="navigateTo('home')">
+                    <i data-lucide="arrow-left"></i> Back to Home
+                </button>
+            </div>
+            <div class="container view-header">
+                <h2>Global Visualization Dashboard</h2>
+                <p>Interactive combined view of active Earth events.</p>
+            </div>
+            <div class="container dashboard-layout">
+                <div class="dashboard-sidebar glass-panel">
+                    <h3>Filters</h3>
+                    <div class="filter-group">
+                        <label>Event Type</label>
+                        <select class="glass-input">
+                            <option>All Events</option>
+                            <option>Floods</option>
+                            <option>Wildfires</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary w-100">Apply Filters</button>
+                    <div class="sidebar-stats">
+                        <div class="stat-box">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Active Events</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-main glass-panel p-0">
+                    <div id="globalMap" class="map-box main-map"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ABOUT PAGE -->
+        <section id="page-about" class="page">
+            <div class="container pb-4">
+                <button class="btn-secondary back-btn" onclick="navigateTo('home')">
+                    <i data-lucide="arrow-left"></i> Back to Home
+                </button>
+            </div>
+            <div class="container">
+                <h2 style="font-size: 2.8rem; margin-bottom: 40px; text-align: center; color: white;">Project Architecture</h2>
+                
+                <div class="bento-grid" style="grid-template-columns: repeat(3, 1fr); gap: 24px; animation: none;">
+                    
+                    <!-- FRONTEND BLOCK -->
+                    <div class="bento-item glass-panel" style="text-align: center; justify-content: flex-start;">
+                        <i data-lucide="layout" class="text-accent" style="width: 48px; height: 48px; margin: 0 auto 20px;"></i>
+                        <h3 style="margin-bottom: 24px; color: white; font-size: 1.5rem;">Frontend</h3>
+                        <ul class="clean-list" style="text-align: left;">
+                            <li><i data-lucide="check-circle" class="text-green"></i> HTML5 / CSS3</li>
+                            <li><i data-lucide="check-circle" class="text-green"></i> Vanilla JavaScript (ES6)</li>
+                            <li><i data-lucide="check-circle" class="text-green"></i> Modern Glassmorphism</li>
+                            <li><i data-lucide="check-circle" class="text-green"></i> Pure CSS Animations</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- BACKEND BLOCK -->
+                    <div class="bento-item glass-panel" style="text-align: center; justify-content: flex-start;">
+                        <i data-lucide="server" class="text-purple" style="width: 48px; height: 48px; margin: 0 auto 20px;"></i>
+                        <h3 style="margin-bottom: 24px; color: white; font-size: 1.5rem;">Backend</h3>
+                        <ul class="clean-list" style="text-align: left;">
+                            <li><i data-lucide="terminal" class="text-purple"></i> Python 3.10+ Core</li>
+                            <li><i data-lucide="zap" class="text-purple"></i> FastAPI Infrastructure</li>
+                            <li><i data-lucide="cpu" class="text-purple"></i> Uvicorn ASGI Server</li>
+                            <li><i data-lucide="brain" class="text-purple"></i> Custom NLP Mapping Logic</li>
+                        </ul>
+                    </div>
+
+                    <!-- DATASETS BLOCK -->
+                    <div class="bento-item glass-panel" style="text-align: center; justify-content: flex-start;">
+                        <i data-lucide="database" class="text-accent" style="width: 48px; height: 48px; margin: 0 auto 20px;"></i>
+                        <h3 style="margin-bottom: 24px; color: white; font-size: 1.5rem;">Verified Datasets</h3>
+                        <ul class="clean-list" style="text-align: left;">
+                            <li><a href="https://search.earthdata.nasa.gov/" target="_blank" class="nav-btn" style="padding:0; margin:0; display:flex; align-items:center; gap:12px; font-weight:400;"><i data-lucide="globe-2" class="text-accent"></i> NASA Earthdata Search</a></li>
+                            <li><a href="https://power.larc.nasa.gov/" target="_blank" class="nav-btn" style="padding:0; margin:0; display:flex; align-items:center; gap:12px; font-weight:400;"><i data-lucide="sun" class="text-accent"></i> NASA POWER API</a></li>
+                            <li><a href="https://land.copernicus.eu/" target="_blank" class="nav-btn" style="padding:0; margin:0; display:flex; align-items:center; gap:12px; font-weight:400;"><i data-lucide="thermometer" class="text-accent"></i> ESA Land-Surface Temp</a></li>
+                            <li><a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" class="nav-btn" style="padding:0; margin:0; display:flex; align-items:center; gap:12px; font-weight:400;"><i data-lucide="flame" class="text-accent"></i> NASA FIRMS Dashboard</a></li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>
