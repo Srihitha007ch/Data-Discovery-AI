@@ -1,5 +1,5 @@
 // API Base URL - Robust detection
-let API_BASE = "http://127.0.0.1:8000/api";
+let API_BASE = "https://data-discovery-ai.onrender.com/api";
    
 
 // Global Instances
